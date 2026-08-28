@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerta Escolar — Versión 2</title>
+  <style>
+    :root {
+      --bg: #f3efe4;
+      --surface: #faf7f0;
+      --fg: #1f1c16;
+      --muted: #6b6458;
+      --primary: #3d5c42;
+      --border: #d4cbba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+    }
+    header strong { color: var(--primary); }
+    nav a { margin-left: 14px; color: var(--muted); text-decoration: none; font-family: Arial, sans-serif; font-size: 14px; }
+    .wrap { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    h1 { font-size: 40px; line-height: 1.15; margin-bottom: 8px; }
+    h1 em { color: var(--primary); font-style: italic; }
+    .kicker { font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .lead { color: var(--muted); max-width: 40em; }
+    img.hero { width: 100%; border-radius: 12px; margin: 20px 0; }
+    h2 { margin-top: 40px; }
+    .cards { display: grid; gap: 16px; }
+    @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .card img { width: 100%; height: 160px; object-fit: cover; }
+    .card div { padding: 12px 14px; font-family: Arial, sans-serif; font-size: 14px; }
+    .card h3 { font-family: Georgia, serif; margin: 0 0 6px; }
+    ol { padding-left: 20px; }
+    .capas { display: grid; gap: 12px; font-family: Arial, sans-serif; font-size: 14px; }
+    @media (min-width: 720px) { .capas { grid-template-columns: 1fr 1fr; } }
+    .capa { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .capa b { color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px; }
+    th, td { text-align: left; border-bottom: 1px solid var(--border); padding: 8px 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Huerta EEST</strong>
+    <nav>
+      <a href="#objetivo">Objetivo</a>
+      <a href="#especies">Especies</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#arquitectura">Arquitectura</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <section id="titulo">
+      <p class="kicker">6.° año, 3.ª división · Informática · Prácticas Profesionalizantes</p>
+      <h1>Huerta escolar <em>inteligente</em> y solidaria</h1>
+      <p class="lead">
+        Predio de 8 m × 10 m (80 m²) en la EEST N.° 1 de Miramar, con riego aéreo
+        por presión directa, ESP32 y control de pH del suelo.
+      </p>
+      <img class="hero" src="imagenes/huerta-hero.jpg" alt="Huerta escolar con tres surcos y riego aéreo">
+    </section>
+
+    <section id="objetivo">
+      <h2>Objetivo</h2>
+      <p class="lead">
+        Automatizar el cultivo de hortalizas de hoja para entregar verdura fresca
+        a las familias de la comunidad escolar. El ESP32 lee humedad, clima y pH,
+        y abre una electroválvula solenoide 12 V normalmente cerrada cuando hace
+        falta regar. Si se corta la luz, la válvula se cierra sola.
+      </p>
+    </section>
+
+    <section id="especies">
+      <h2>Especies cultivadas</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="imagenes/espinaca-perejil.jpg" alt="Espinaca y perejil">
+          <div>
+            <h3>Surco 1 · Espinaca y perejil</h3>
+            <p>pH 6,5 a 7,5. La espinaca es sensible a la acidez.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="imagenes/achicoria.jpg" alt="Achicoria">
+          <div>
+            <h3>Surco 2 · Achicoria</h3>
+            <p>pH 5,5 a 6,5. Planta rústica, tolera suelo un poco ácido.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="imagenes/acelga.jpg" alt="Acelga">
+          <div>
+            <h3>Surco 3 · Acelga</h3>
+            <p>pH 6,0 a 7,0. Mucho follaje: hay que mirar el riego y los nutrientes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cronograma">
+      <h2>Cronograma de tareas</h2>
+      <ol>
+        <li>Semana 1: movimiento de suelos y delimitación de surcos y pasillos de 0,60 m.</li>
+        <li>Semana 2: postes, manguera aérea a 1,20 m, aspersores y electroválvula 12 V NC.</li>
+        <li>Semana 3: gabinete IP65, ESP32, relé y sensores de humedad, clima y pH.</li>
+        <li>Semana 4: servidor Flask + SQLite y pruebas de riego.</li>
+        <li>Semana 5: siembra, Deep Sleep de 4 h y entregas con el EOE.</li>
+      </ol>
+      <p class="lead">Días de riego previstos (todavía fijos, sin programa):</p>
+      <table>
+        <tr><th>Surco</th><th>Cultivo</th><th>Días</th></tr>
+        <tr><td>1</td><td>Espinaca y perejil</td><td>lunes, miércoles, viernes</td></tr>
+        <tr><td>2</td><td>Achicoria</td><td>martes, sábado</td></tr>
+        <tr><td>3</td><td>Acelga</td><td>lunes, jueves, sábado</td></tr>
+      </table>
+      <img class="hero" src="imagenes/aspersores.jpg" alt="Aspersores sobre la manguera suspendida">
+    </section>
+
+    <section id="arquitectura">
+      <h2>Arquitectura IoT</h2>
+      <div class="capas">
+        <div class="capa"><b>A · Campo</b><p>Sensor capacitivo, sonda de pH, DHT11 y electroválvula.</p></div>
+        <div class="capa"><b>B · Control</b><p>ESP32: lee, decide y entra en Deep Sleep 4 horas.</p></div>
+        <div class="capa"><b>C · Red</b><p>UTP Cat 6 STP, gabinete IP65 y Wi-Fi escolar.</p></div>
+        <div class="capa"><b>D · Servidor</b><p>API Flask, SQLite y alertas de pH.</p></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerta Escolar Inteligente y Solidaria — EEST N.° 1 Miramar</title>
+  <style>
+    :root {
+      --bg: #f3efe4;
+      --surface: #faf7f0;
+      --fg: #1f1c16;
+      --muted: #6b6458;
+      --subtle: #8a8376;
+      --primary: #3d5c42;
+      --primary-fg: #f3efe4;
+      --border: #d4cbba;
+      --soil: #241f1a;
+      --soil-fg: #e8e1d4;
+      --danger: #8f3a32;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-body: "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p { text-wrap: pretty; }
+    a { color: inherit; }
+    code { font-family: var(--font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
+    header.top {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; height: 56px; padding: 0 1.25rem;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; }
+    .mark {
+      width: 32px; height: 32px; border-radius: 4px;
+      background: var(--primary); color: var(--primary-fg);
+      display: grid; place-items: center;
+    }
+    .brand strong { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+    header.top nav { display: none; gap: 1.4rem; font-size: 0.9rem; color: var(--muted); }
+    header.top nav a { text-decoration: none; }
+    header.top nav a:hover { color: var(--fg); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      height: 40px; padding: 0 0.95rem; border-radius: 8px; border: 0;
+      font: 600 0.9rem var(--font-body); cursor: pointer; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); }
+    .btn-ghost { background: var(--bg); color: var(--fg); border: 1px solid var(--border); height: 44px; }
+    .btn-lg { height: 44px; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    #titulo { padding: 2.4rem 0 0; }
+    .kicker {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); font-weight: 600;
+    }
+    h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); font-weight: 500; margin-top: 0.8rem; max-width: 18ch; }
+    h1 em { font-style: italic; color: var(--primary); font-weight: 400; }
+    .lead { max-width: 38rem; color: var(--muted); font-size: 1.05rem; margin-top: 1rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .foto {
+      margin-top: 1.6rem; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgb(31 28 22 / 0.07), 0 8px 24px -12px rgb(31 28 22 / 0.12);
+    }
+    .foto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .foto figcaption { padding: 0.7rem 1rem; font-size: 0.85rem; color: var(--subtle); background: var(--surface); }
+    section.bloque { padding: 3.6rem 0; border-top: 1px solid var(--border); }
+    .num { font-family: var(--font-display); font-style: italic; color: var(--primary); font-size: 0.95rem; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 500; margin-top: 0.25rem; }
+    .obj { display: grid; gap: 1.6rem; }
+    .obj p { color: var(--muted); font-size: 1.05rem; }
+    .cards { display: grid; gap: 1.1rem; margin-top: 1.8rem; }
+    article.card {
+      background: var(--surface); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgb(31 28 22 / 0.07), 0 8px 24px -12px rgb(31 28 22 / 0.12);
+      display: flex; flex-direction: column;
+    }
+    article.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .card-body { padding: 1.15rem 1.2rem 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .surco { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--subtle); }
+    article.card h3 { font-size: 1.4rem; font-weight: 500; margin: 0.2rem 0 0.3rem; }
+    .asoc { font-size: 0.88rem; color: var(--subtle); margin: 0; }
+    article.card p { color: var(--muted); font-size: 0.95rem; }
+    .ph-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--subtle); margin-top: 0.9rem; }
+    .ph-bar { position: relative; height: 6px; background: var(--border); border-radius: 99px; margin-top: 0.4rem; overflow: hidden; }
+    .ph-bar span { position: absolute; inset: 0 auto; background: var(--primary); border-radius: 99px; }
+    .riego-dias { margin-top: 0.7rem; font-size: 0.9rem; color: var(--fg); }
+    ol.fases { list-style: none; padding: 0; margin: 1.6rem 0 0; border-top: 1px solid var(--border); }
+    ol.fases li { display: grid; gap: 0.35rem; padding: 1.15rem 0; border-bottom: 1px solid var(--border); }
+    ol.fases h3 { font-size: 1.2rem; font-weight: 500; }
+    ol.fases p { margin: 0.35rem 0 0; color: var(--muted); max-width: 42rem; }
+    .panel-grid { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+    .panel {
+      background: var(--surface); border-radius: 16px; padding: 1.25rem;
+      box-shadow: 0 0 0 1px rgb(31 28 22 / 0.07), 0 8px 24px -12px rgb(31 28 22 / 0.12);
+      min-width: 0;
+    }
+    .panel h3 { font-size: 1.25rem; font-weight: 500; }
+    .panel > p { color: var(--muted); font-size: 0.92rem; }
+    pre#salida-riego {
+      margin: 1rem 0 0; background: var(--soil); color: var(--soil-fg);
+      border-radius: 12px; padding: 1rem; font-family: var(--font-mono);
+      font-size: 0.75rem; line-height: 1.55; overflow: auto; max-height: 20rem;
+      white-space: pre-wrap; overflow-wrap: anywhere; min-height: 7rem;
+    }
+    .stats { display: none; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1rem; }
+    .stats.on { display: grid; }
+    .stat { background: var(--bg); border-radius: 8px; padding: 0.7rem 0.8rem; }
+    .stat .lbl { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); }
+    .stat .val { font-family: var(--font-mono); font-size: 1.15rem; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
+    .veredicto { grid-column: 1 / -1; background: var(--bg); border-radius: 8px; padding: 0.75rem 0.85rem; font-size: 0.9rem; }
+    .veredicto .alerta.danger { color: var(--danger); }
+    .hint { color: var(--subtle); font-size: 0.9rem; margin-top: 1rem; }
+    .capas { display: grid; gap: 0.9rem; margin-top: 1.8rem; }
+    .capa { background: var(--surface); border-radius: 16px; padding: 1.15rem 1.2rem;
+      box-shadow: 0 0 0 1px rgb(31 28 22 / 0.07), 0 8px 24px -12px rgb(31 28 22 / 0.12); }
+    .capa .lbl { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--subtle); }
+    .capa h3 { font-size: 1.25rem; margin-top: 0.55rem; }
+    .capa p { color: var(--muted); font-size: 0.92rem; margin: 0.45rem 0 0; }
+    footer.pie { border-top: 1px solid var(--border); padding: 2rem 0 2.6rem; color: var(--muted); font-size: 0.9rem; }
+    footer.pie strong { color: var(--fg); font-family: var(--font-display); font-size: 1.05rem; }
+    @media (min-width: 720px) {
+      header.top nav { display: flex; }
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      ol.fases li { grid-template-columns: 7.5rem 1fr; gap: 1.5rem; align-items: baseline; }
+      .panel-grid { grid-template-columns: 1fr 1fr; }
+      .capas { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 800px) {
+      .obj { grid-template-columns: 1fr 1.7fr; gap: 3rem; }
+      header.top { padding-inline: 1.5rem; height: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#titulo">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6.1c1.1 1.3 1.6 2.6 1.5 4.1 2.4-.3 3.6-1.4 4.4-3.6-2.5-.4-4.1 0-5.9-.5z"/></svg>
+      </span>
+      <strong>Huerta EEST</strong>
+    </a>
+    <nav>
+      <a href="#objetivo">Objetivo</a>
+      <a href="#especies">Especies</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#riego">Riego</a>
+    </nav>
+    <a class="btn btn-primary" href="#riego">Regar</a>
+  </header>
+
+  <div class="wrap">
+    <section id="titulo">
+      <p class="kicker">6.° año, 3.ª división · Informática · Prácticas Profesionalizantes</p>
+      <h1>Huerta escolar <em>inteligente</em> y solidaria</h1>
+      <p class="lead">
+        Un predio de 80 m² en la Escuela de Educación Secundaria Técnica N.° 1 — Miramar,
+        gestionado con ESP32, riego aéreo por presión directa y alerta temprana de pH.
+      </p>
+      <p class="meta">
+        <span>8 m × 10 m</span>
+        <span>Tres surcos longitudinales</span>
+        <span>Aspersión a 1,20 m</span>
+      </p>
+      <figure class="foto">
+        <img src="imagenes/huerta-hero.jpg" alt="Huerta de 80 m² con tres surcos y riego aéreo suspendido">
+        <figcaption>Predio escolar de 80 m²: tres surcos, pasillos de 0,60 m y línea de aspersión a 1,20 m.</figcaption>
+      </figure>
+    </section>
+
+    <section id="objetivo" class="bloque">
+      <div class="obj">
+        <div>
+          <p class="num">01</p>
+          <h2>Objetivo</h2>
+        </div>
+        <div>
+          <p>Automatizar el cultivo de hortalizas de hoja en un predio de 80 m² para entregar verdura fresca a las familias de la comunidad escolar, sin bomba hidráulica y con el menor desgaste eléctrico posible.</p>
+          <p>El ESP32 lee humedad de suelo, clima y pH; envía el JSON a un servidor Flask de la escuela; y abre una electroválvula solenoide 12 V (normalmente cerrada) cuando el servidor ordena regar. Ante un corte de energía el resorte interno cierra el paso de agua.</p>
+          <p>El pH es el hito biológico del proyecto: regula la solubilidad de nitrógeno, fósforo y potasio. Sin control, hay bloqueo de absorción radicular y se pone en riesgo el suministro solidario.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="especies" class="bloque">
+      <p class="num">02</p>
+      <h2>Especies cultivadas</h2>
+      <p class="lead">Cuatro hortalizas en tres surcos, ordenadas por sensibilidad al pH del suelo. Entre surcos, pasillos técnicos de 0,60 m para no compactar la tierra.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="imagenes/espinaca-perejil.jpg" alt="Espinaca y perejil">
+          <div class="card-body">
+            <p class="surco">Surco 1</p>
+            <h3>Espinaca y perejil</h3>
+            <p class="asoc">Cultivo asociado · surco superior</p>
+            <p>La espinaca es extremadamente sensible a la acidez: por debajo de pH 6,0 detiene el crecimiento. El perejil comparte el surco con un rango de 6,0 a 7,0.</p>
+            <div class="ph-meta"><span>pH 6.5 – 7.5</span><span>escala 5 a 9</span></div>
+            <div class="ph-bar"><span style="left:37.5%;width:25%"></span></div>
+            <p class="riego-dias">Riego: Lunes, miércoles y viernes</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="imagenes/achicoria.jpg" alt="Achicoria">
+          <div class="card-body">
+            <p class="surco">Surco 2</p>
+            <h3>Achicoria</h3>
+            <p class="asoc">Cultivo rústico · surco central</p>
+            <p>Planta rústica con excelente tolerancia a suelos ligeramente ácidos. Se desarrolla de forma óptima entre pH 5,5 y 6,5.</p>
+            <div class="ph-meta"><span>pH 5.5 – 6.5</span><span>escala 5 a 9</span></div>
+            <div class="ph-bar"><span style="left:12.5%;width:25%"></span></div>
+            <p class="riego-dias">Riego: Martes y sábado</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="imagenes/acelga.jpg" alt="Acelga">
+          <div class="card-body">
+            <p class="surco">Surco 3</p>
+            <h3>Acelga</h3>
+            <p class="asoc">Alta densidad de follaje · surco inferior</p>
+            <p>Cultivo de gran densidad foliar. Requiere monitoreo constante de nutrientes y un pH estable entre 6,0 y 7,0.</p>
+            <div class="ph-meta"><span>pH 6.0 – 7.0</span><span>escala 5 a 9</span></div>
+            <div class="ph-bar"><span style="left:25%;width:25%"></span></div>
+            <p class="riego-dias">Riego: Lunes, jueves y sábado</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cronograma" class="bloque">
+      <p class="num">03</p>
+      <h2>Cronograma de tareas</h2>
+      <p class="lead">Cinco semanas, del movimiento de suelos a la entrega de hortalizas con el Equipo de Orientación Escolar.</p>
+      <ol class="fases">
+        <li>
+          <p class="num">Semana 1</p>
+          <div>
+            <h3>Movimiento de suelos y delimitación</h3>
+            <p>Limpieza del terreno de 8 m × 10 m, marcado de los tres surcos longitudinales y trazado de pasillos de servicio de 0,60 m.</p>
+          </div>
+        </li>
+        <li>
+          <p class="num">Semana 2</p>
+          <div>
+            <h3>Postes y riego aéreo</h3>
+            <p>Amurado de postes (cuatro por lateral de surco, 1,20 m libres). Tendido de manguera de polietileno, electroválvula solenoide 12 V NC e inserción de aspersores.</p>
+          </div>
+        </li>
+        <li>
+          <p class="num">Semana 3</p>
+          <div>
+            <h3>Electrónica y señales</h3>
+            <p>Gabinete IP65, fuente 12 V / 2 A, ESP32, relé, sensor capacitivo, DHT11 y sonda industrial de pH. Calibración con buffers 4,0 · 7,0 · 10,0.</p>
+          </div>
+        </li>
+        <li>
+          <p class="num">Semana 4</p>
+          <div>
+            <h3>Red y software</h3>
+            <p>Servidor local Flask + SQLite, pruebas de apertura hidráulica por relé y verificación de lecturas de humedad y pH en tiempo real.</p>
+          </div>
+        </li>
+        <li>
+          <p class="num">Semana 5</p>
+          <div>
+            <h3>Siembra y puesta en producción</h3>
+            <p>Plantines en los tres surcos, ciclo Deep Sleep de 4 h del ESP32, panel web de monitoreo y coordinación de entregas con el EOE.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="riego" class="bloque">
+      <p class="num">04</p>
+      <h2>Riego aéreo y control</h2>
+      <p class="lead">La función <code>regarHuerta()</code> imprime en consola el cronograma cargado por el grupo. El intervalo sale de <code>cicloHidricoSurcos</code>.</p>
+      <figure class="foto">
+        <img src="imagenes/aspersores.jpg" alt="Aspersores de inserción sobre manguera suspendida">
+        <figcaption>Aspersores de inserción a presión sobre la manguera suspendida a 1,20 m.</figcaption>
+      </figure>
+      <div class="panel-grid">
+        <div class="panel">
+          <h3>Generar cronograma</h3>
+          <p>El resultado también aparece en la consola del navegador, como pide el trabajo práctico.</p>
+          <button class="btn btn-primary btn-lg" type="button" id="btn-regar">Ejecutar regarHuerta()</button>
+          <pre id="salida-riego">// Pulse el botón. La función escribe aquí y en console.log.</pre>
+        </div>
+        <div class="panel">
+          <h3>Simular ciclo ESP32</h3>
+          <p>Misma lógica que el servidor Flask: umbral de suelo 40%, humedad de aire 35%, alerta de pH fuera de 6,0–7,5.</p>
+          <button class="btn btn-ghost" type="button" id="btn-sensor">Despertar sensor</button>
+          <p class="hint" id="hint-sensor">Aún no hay lectura. El ESP32 duerme 4 horas entre ciclos.</p>
+          <div class="stats" id="stats">
+            <div class="stat"><div class="lbl">Suelo</div><div class="val" id="v-suelo">—</div></div>
+            <div class="stat"><div class="lbl">pH</div><div class="val" id="v-ph">—</div></div>
+            <div class="stat"><div class="lbl">Aire</div><div class="val" id="v-aire">—</div></div>
+            <div class="stat"><div class="lbl">Temp</div><div class="val" id="v-temp">—</div></div>
+            <div class="veredicto">
+              <p id="v-decision"></p>
+              <p class="alerta" id="v-alerta"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitectura" class="bloque">
+      <p class="num">05</p>
+      <h2>Arquitectura IoT</h2>
+      <p class="lead">Cuatro capas agente-servidor. Sin bomba: la red de agua de la escuela alimenta la línea suspendida.</p>
+      <div class="capas">
+        <article class="capa">
+          <p class="lbl">Capa A</p>
+          <h3>Campo</h3>
+          <p>Humedad capacitiva, pH industrial, DHT11 y electroválvula 12 V NC.</p>
+        </article>
+        <article class="capa">
+          <p class="lbl">Capa B</p>
+          <h3>Control</h3>
+          <p>ESP32 lee, decide y entra en Deep Sleep durante 4 horas.</p>
+        </article>
+        <article class="capa">
+          <p class="lbl">Capa C</p>
+          <h3>Red</h3>
+          <p>UTP Cat 6 STP, gabinete IP65 y Wi-Fi escolar por HTTP.</p>
+        </article>
+        <article class="capa">
+          <p class="lbl">Capa D</p>
+          <h3>Servidor</h3>
+          <p>API Flask, SQLite y alertas de pH en el panel web.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer class="pie">
+    <div class="wrap">
+      <strong>Huerta escolar inteligente y solidaria</strong>
+      <p>Escuela de Educación Secundaria Técnica N.° 1 — Miramar</p>
+      <p>Laboratorio de Programación · 6.° año, 3.ª división</p>
+    </div>
+  </footer>
+
+  <script>
+    // Días de riego del grupo, no un ejemplo de clase.
+    // El cultivar de prueba zanahoria_beta no entra en los tres surcos de
+    // producción: solo se usó en laboratorio para calibrar la aspersión foliar.
+    const cicloHidricoSurcos = {
+      "Surco 1 — Espinaca y perejil": {
+        dias: ["lunes", "miércoles", "viernes"],
+        duracionMin: 5,
+        umbralSuelo: 40,
+        ph: "6,5 a 7,5"
+      },
+      "Surco 2 — Achicoria": {
+        dias: ["martes", "sábado"],
+        duracionMin: 5,
+        umbralSuelo: 40,
+        ph: "5,5 a 6,5"
+      },
+      "Surco 3 — Acelga": {
+        dias: ["lunes", "jueves", "sábado"],
+        duracionMin: 5,
+        umbralSuelo: 40,
+        ph: "6,0 a 7,0"
+      }
+    };
+
+    function regarHuerta() {
+      const lineas = ["=== Cronograma de riego aéreo — Huerta Escolar EEST N.° 1 Miramar ===", ""];
+      for (const surco of Object.keys(cicloHidricoSurcos)) {
+        const dato = cicloHidricoSurcos[surco];
+        lineas.push(surco);
+        lineas.push("  Días: " + dato.dias.join(", "));
+        lineas.push("  Duración: " + dato.duracionMin + " min de aspersión cenital");
+        lineas.push("  Umbral: humedad de suelo < " + dato.umbralSuelo + "%");
+        lineas.push("  pH de consigna: " + dato.ph);
+        lineas.push("");
+      }
+      lineas.push("Notas de operación:");
+      lineas.push("  · Una sola electroválvula solenoide 12 V NC abre la línea suspendida.");
+      lineas.push("  · El ESP32 despierta cada 4 h (Deep Sleep) y consulta al servidor Flask.");
+      lineas.push("  · Si la humedad del aire cae por debajo de 35%, se ordena aspersión foliar breve.");
+      lineas.push("  · pH < 6,0 o > 7,5 dispara alerta química: no se dosifica en automático.");
+      const texto = lineas.join("\n");
+      console.log(texto);
+      const caja = document.getElementById("salida-riego");
+      if (caja) caja.textContent = texto;
+      return texto;
+    }
+
+    function simularLectura() {
+      const round = function (n, d) {
+        const f = Math.pow(10, d || 0);
+        return Math.round(n * f) / f;
+      };
+      return {
+        suelo: round(22 + Math.random() * 58),
+        ph: round(5.2 + Math.random() * 3.1, 2),
+        aire: round(24 + Math.random() * 52),
+        temp: round(11 + Math.random() * 17, 1)
+      };
+    }
+
+    function evaluarLectura(lectura) {
+      var alertaPh = "Normal";
+      if (lectura.ph < 6) {
+        alertaPh = "Crítico: suelo ácido. Riesgo para la espinaca. Enmienda de cal o ceniza en el surco 1.";
+      } else if (lectura.ph > 7.5) {
+        alertaPh = "Crítico: suelo alcalino. Riesgo de clorosis. Incorporar materia orgánica o azufre.";
+      }
+      var regar = false;
+      var metodo = "Ninguno";
+      if (lectura.suelo < 40) {
+        regar = true;
+        metodo = "Auto (humedad de suelo)";
+      } else if (lectura.aire < 35) {
+        regar = true;
+        metodo = "Auto (baja humedad de aire)";
+      }
+      return { regar: regar, metodo: metodo, alertaPh: alertaPh };
+    }
+
+    function despertarSensor() {
+      var lectura = simularLectura();
+      var decision = evaluarLectura(lectura);
+      document.getElementById("hint-sensor").style.display = "none";
+      document.getElementById("stats").classList.add("on");
+      document.getElementById("v-suelo").textContent = lectura.suelo + "%";
+      document.getElementById("v-ph").textContent = lectura.ph.toFixed(2);
+      document.getElementById("v-aire").textContent = lectura.aire + "%";
+      document.getElementById("v-temp").textContent = lectura.temp.toFixed(1) + " °C";
+      document.getElementById("v-decision").textContent =
+        (decision.regar ? "Abrir electroválvula" : "Válvula cerrada") + " · " + decision.metodo;
+      var alerta = document.getElementById("v-alerta");
+      alerta.textContent = decision.alertaPh;
+      alerta.className = "alerta" + (decision.alertaPh === "Normal" ? "" : " danger");
+    }
+
+    document.getElementById("btn-regar").addEventListener("click", regarHuerta);
+    document.getElementById("btn-sensor").addEventListener("click", despertarSensor);
+  </script>
+</body>
+</html>
